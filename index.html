@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brainfeed — Scroll · Learn · Repeat</title>
+<meta name="description" content="Brainfeed is a free learning app. Scroll the feed, learn one new thing on every card, and test yourself with quick quizzes. 1,025 cards, 8 topics, no account needed.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF7EF;
+    --ink:#111111;
+    --gray:#6E6A61;
+    --blue:#2B50E0;
+    --yellow:#F5B93F;
+    --amber:#F2A93B;
+    --coral:#F0563A;
+    --card:#FFFFFF;
+    --line:rgba(17,17,17,.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Outfit',system-ui,-apple-system,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,247,239,.9);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.5px}
+  .brand img{width:36px;height:36px;border-radius:9px}
+  .brand .dot{color:var(--amber)}
+  .btn-get{
+    background:var(--ink);color:#fff;font-weight:700;font-size:15px;
+    padding:10px 20px;border-radius:999px;transition:transform .15s ease,opacity .15s ease;
+  }
+  .btn-get:hover{transform:translateY(-1px);opacity:.92}
+  .btn-get:active{transform:scale(.97)}
+
+  /* ---------- app store button ---------- */
+  .btn-store{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--ink);color:#fff;border-radius:14px;
+    padding:10px 22px 12px 18px;transition:transform .15s ease,opacity .15s ease;
+    box-shadow:0 10px 24px rgba(17,17,17,.18);
+  }
+  .btn-store:hover{transform:translateY(-2px);opacity:.94}
+  .btn-store:active{transform:scale(.98)}
+  .btn-store svg{width:30px;height:30px;fill:#fff;flex:none}
+  .btn-store .t1{display:block;font-size:11px;font-weight:500;line-height:1.15;opacity:.85}
+  .btn-store .t2{display:block;font-size:20px;font-weight:700;line-height:1.15;letter-spacing:-.2px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 30px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:44px;align-items:center}
+  .hero-icon{width:92px;height:92px;border-radius:22px;box-shadow:0 12px 28px rgba(43,80,224,.18);margin-bottom:22px}
+  .hero h1{font-size:46px;font-weight:900;line-height:1.04;letter-spacing:-1.5px}
+  .hero h1 .b{color:var(--blue)}
+  .hero h1 .c{color:var(--coral)}
+  .hero h1 .y{color:var(--amber)}
+  .hero .sub{font-size:20px;color:var(--gray);font-weight:500;line-height:1.45;margin:18px 0 28px;max-width:480px}
+  .hero .free-note{margin-top:14px;font-size:14px;color:var(--gray);font-weight:600}
+  .hero-art{position:relative;display:flex;justify-content:center}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;z-index:0}
+  .blob-1{width:300px;height:300px;background:var(--yellow);top:-30px;right:2%}
+  .blob-2{width:220px;height:220px;background:#B9C6FF;bottom:-20px;left:0}
+  .phone{
+    position:relative;z-index:1;width:280px;flex:none;
+    background:#111;border-radius:52px;padding:11px;
+    box-shadow:0 34px 60px rgba(17,17,17,.28);
+  }
+  .phone .scr{border-radius:42px;overflow:hidden;background:var(--cream);position:relative}
+  .phone .scr img{width:100%}
+  .phone .notch{
+    position:absolute;top:11px;left:50%;transform:translateX(-50%);
+    width:96px;height:26px;background:#111;border-radius:0 0 18px 18px;z-index:2;
+  }
+  .hero .phone{transform:rotate(2deg)}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0}
+  .sec-title{font-size:32px;font-weight:900;letter-spacing:-.8px;line-height:1.12}
+  .sec-sub{color:var(--gray);font-size:17px;font-weight:500;margin-top:10px;line-height:1.5;max-width:560px}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:26px 24px;box-shadow:0 6px 18px rgba(17,17,17,.04);
+  }
+  .step .ic{
+    width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .step .ic svg{width:30px;height:30px}
+  .ic-blue{background:rgba(43,80,224,.12)}
+  .ic-yellow{background:rgba(245,185,63,.22)}
+  .ic-coral{background:rgba(240,86,58,.12)}
+  .step h3{font-size:20px;font-weight:800;letter-spacing:-.3px}
+  .step p{color:var(--gray);font-size:16px;font-weight:500;line-height:1.5;margin-top:6px}
+  .step .num{font-size:13px;font-weight:800;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase}
+
+  /* what's inside */
+  .inside-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+  .feat{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:20px;display:flex;gap:14px;align-items:flex-start;
+    box-shadow:0 6px 18px rgba(17,17,17,.04);
+  }
+  .feat .ic{width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center}
+  .feat .ic svg{width:24px;height:24px}
+  .feat h3{font-size:17px;font-weight:800;letter-spacing:-.2px}
+  .feat p{color:var(--gray);font-size:14.5px;font-weight:500;line-height:1.45;margin-top:3px}
+  .feat.big{grid-column:1/-1;background:var(--blue);color:#fff;border:none}
+  .feat.big p{color:rgba(255,255,255,.82)}
+  .feat.big .num-big{font-size:40px;font-weight:900;letter-spacing:-1px;line-height:1}
+  .feat.big h3{margin-top:6px}
+
+  /* gallery */
+  .gallery-sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rail{
+    display:flex;gap:22px;overflow-x:auto;padding:34px 20px 18px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .rail::-webkit-scrollbar{display:none}
+  .rail .item{scroll-snap-align:center;text-align:center;flex:none}
+  .rail .phone{width:216px;border-radius:44px;padding:9px;margin:0 auto}
+  .rail .phone .scr{border-radius:36px}
+  .rail .phone .notch{top:9px;width:78px;height:21px}
+  .rail figcaption{margin-top:14px;font-weight:700;font-size:15px}
+  .rail .hint{color:var(--gray);font-size:13.5px;font-weight:500}
+
+  /* topics */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:10px 18px;font-weight:700;font-size:16px;
+    box-shadow:0 4px 12px rgba(17,17,17,.04);
+  }
+  .chip .cdot{width:10px;height:10px;border-radius:50%;flex:none}
+
+  /* final cta */
+  .cta-card{
+    background:var(--blue);border-radius:32px;color:#fff;
+    padding:44px 28px;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-card h2{font-size:36px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+  .cta-card p{color:rgba(255,255,255,.85);font-size:17px;font-weight:500;margin:12px auto 26px;max-width:420px;line-height:1.5}
+  .cta-card .mascot{width:170px;margin:0 auto 8px;border-radius:24px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+  .cta-card .btn-store{background:#fff;color:var(--ink);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+  .cta-card .btn-store svg{fill:var(--ink)}
+  .cta-card .btn-store .t1{opacity:.6}
+
+  /* footer */
+  footer{padding:34px 0 44px;color:var(--gray)}
+  .foot-in{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+  .foot-brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;color:var(--ink)}
+  .foot-brand img{width:28px;height:28px;border-radius:7px}
+  footer a{font-weight:600;color:var(--ink)}
+  footer a:hover{text-decoration:underline}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+  .foot-note{font-size:14px;font-weight:500}
+
+  /* ---------- small phones ---------- */
+  @media (max-width:560px){
+    .feat{flex-direction:column;gap:10px}
+    .feat.big{flex-direction:row}
+  }
+
+  /* ---------- desktop ---------- */
+  @media (min-width:860px){
+    .hero{padding:76px 0 44px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;gap:30px}
+    .hero h1{font-size:64px}
+    .hero .sub{font-size:22px}
+    .phone{width:320px}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .inside-grid{grid-template-columns:repeat(3,1fr)}
+    .feat.big{grid-column:span 1}
+    .sec-title{font-size:40px}
+    .cta-card{padding:56px 40px}
+    .cta-card h2{font-size:46px}
+    .foot-in{flex-direction:row;align-items:center;justify-content:space-between}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======= TOP BAR ======= -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#">
+      <img src="img/icon.svg" alt="Brainfeed app icon">
+      <span>Brainfeed<span class="dot">.</span></span>
+    </a>
+    <a class="btn-get" href="https://apps.apple.com/app/id6851198306">Get the app</a>
+  </div>
+</header>
+
+<!-- ======= HERO ======= -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <img class="hero-icon" src="img/icon.svg" alt="Brainfeed app icon">
+      <h1>Brainfeed — <span class="b">Scroll</span> · <span class="y">Learn</span> · <span class="c">Repeat</span></h1>
+      <p class="sub">Doomscroll, but every scroll teaches you something.</p>
+      <a class="btn-store" href="https://apps.apple.com/app/id6851198306" aria-label="Download Brainfeed on the App Store">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span><span class="t1">Download on the</span><span class="t2">App Store</span></span>
+      </a>
+      <p class="free-note">Free to download. No account needed.</p>
+    </div>
+    <div class="hero-art">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="scr"><img src="img/shot-2-octopus.png" alt="Brainfeed feed showing a science fact about octopuses"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= HOW IT WORKS ======= -->
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">How it works</h2>
+    <p class="sec-sub">It feels like the feeds you already use. The only difference: you leave smarter.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="ic ic-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2B50E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+        </div>
+        <p class="num">Step 1</p>
+        <h3>Scroll the feed</h3>
+        <p>Swipe up, just like always. A new card fills your screen every time.</p>
+      </div>
+      <div class="step">
+        <div class="ic ic-yellow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B97E0E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+        </div>
+        <p class="num">Step 2</p>
+        <h3>Learn one thing per card</h3>
+        <p>Every card teaches one clear fact, written in plain, simple words.</p>
+      </div>
+      <div class="step">
+        <div class="ic ic-coral">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F0563A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.2"/><path d="M12 17h.01"/></svg>
+        </div>
+        <p class="num">Step 3</p>
+        <h3>Test yourself</h3>
+        <p>Quick quizzes pop up as you scroll, so the facts actually stick.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= WHAT'S INSIDE ======= -->
+<section style="padding-top:8px">
+  <div class="wrap">
+    <h2 class="sec-title">What's inside</h2>
+    <p class="sec-sub">A lot of learning, packed into a simple feed.</p>
+    <div class="inside-grid">
+      <div class="feat big">
+        <div>
+          <p class="num-big">1,025</p>
+          <h3>Cards to learn from</h3>
+          <p>Facts, stories, new words, and quizzes. The feed never repeats until you have seen them all.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="ic ic-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2B50E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+        </div>
+        <div>
+          <h3>8 topics</h3>
+          <p>Science, History, Money, Words, The Body, Space, Psychology, and How Things Work.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="ic ic-coral">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F0563A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+        </div>
+        <div>
+          <h3>Quick quizzes</h3>
+          <p>Short checks as you scroll, so you remember what you read.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="ic ic-yellow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B97E0E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.5-1.4-3.6-2-6-2v14c2.4 0 4.5.6 6 2 1.5-1.4 3.6-2 6-2V4c-2.4 0-4.5.6-6 2z"/><path d="M12 6v14"/></svg>
+        </div>
+        <div>
+          <h3>Short stories</h3>
+          <p>True stories from history and science, told in a few quick reads.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="ic ic-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2B50E0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4-6 4z"/></svg>
+        </div>
+        <div>
+          <h3>Save what you like</h3>
+          <p>Tap the bookmark on any card and find it later in your Saved tab.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="ic ic-coral">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#F0563A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/><path d="m17.5 3.5 4 4M21.5 3.5l-4 4"/></svg>
+        </div>
+        <div>
+          <h3>No account needed</h3>
+          <p>No sign-up, no email, no tracking. Just open the app and scroll.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="ic ic-yellow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#B97E0E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.7 12c-2.2 4.4-9.7 9-9.7 9z"/></svg>
+        </div>
+        <div>
+          <h3>Free</h3>
+          <p>The full app is free. Every card, every topic, every quiz.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= UI GALLERY ======= -->
+<section class="gallery-sec" style="padding-bottom:40px">
+  <div class="wrap">
+    <h2 class="sec-title">See the app</h2>
+    <p class="sec-sub">Real screens from Brainfeed. Swipe through them.</p>
+  </div>
+  <div class="rail">
+    <figure class="item">
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="img/shot-1-onboarding.png" alt="Brainfeed welcome screen" loading="lazy"></div></div>
+      <figcaption>A warm welcome</figcaption>
+    </figure>
+    <figure class="item">
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="img/shot-2-octopus.png" alt="A science fact card in the Brainfeed feed" loading="lazy"></div></div>
+      <figcaption>One fact per card</figcaption>
+    </figure>
+    <figure class="item">
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="img/shot-3-quiz.png" alt="A quick quiz in Brainfeed, answered right" loading="lazy"></div></div>
+      <figcaption>Quick quizzes</figcaption>
+    </figure>
+    <figure class="item">
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="img/shot-4-story.png" alt="A short story card in Brainfeed" loading="lazy"></div></div>
+      <figcaption>Short true stories</figcaption>
+    </figure>
+    <figure class="item">
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="img/shot-5-topics.png" alt="The topics screen in Brainfeed" loading="lazy"></div></div>
+      <figcaption>Pick your topics</figcaption>
+    </figure>
+    <figure class="item">
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="img/shot-6-you.png" alt="Your learning stats in Brainfeed" loading="lazy"></div></div>
+      <figcaption>Watch your brain grow</figcaption>
+    </figure>
+  </div>
+  <div class="wrap"><p class="hint">Tip: on a computer, hold Shift and scroll to move the row sideways.</p></div>
+</section>
+
+<!-- ======= TOPICS ======= -->
+<section>
+  <div class="wrap">
+    <h2 class="sec-title">Pick what you love</h2>
+    <p class="sec-sub">Turn topics on or off any time. Your feed is your mix.</p>
+    <div class="chips">
+      <span class="chip"><span class="cdot" style="background:#2B50E0"></span>Science</span>
+      <span class="chip"><span class="cdot" style="background:#F0563A"></span>History</span>
+      <span class="chip"><span class="cdot" style="background:#F5B93F"></span>Money</span>
+      <span class="chip"><span class="cdot" style="background:#7A4FD0"></span>Words</span>
+      <span class="chip"><span class="cdot" style="background:#E5488C"></span>The Body</span>
+      <span class="chip"><span class="cdot" style="background:#111111"></span>Space</span>
+      <span class="chip"><span class="cdot" style="background:#1D9E75"></span>Psychology</span>
+      <span class="chip"><span class="cdot" style="background:#E07B24"></span>How Things Work</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FINAL CTA ======= -->
+<section style="padding-top:4px">
+  <div class="wrap">
+    <div class="cta-card">
+      <img class="mascot" src="img/mascot.webp" alt="The Brainfeed mascot relaxing with a phone">
+      <h2>Start learning today</h2>
+      <p>Your next scroll could teach you something. Download Brainfeed free and try it.</p>
+      <a class="btn-store" href="https://apps.apple.com/app/id6851198306" aria-label="Download Brainfeed on the App Store">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        <span><span class="t1">Download on the</span><span class="t2">App Store</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand">
+        <img src="img/icon.svg" alt="">
+        <span>Brainfeed<span style="color:var(--amber)">.</span></span>
+      </div>
+      <p class="foot-note" style="margin-top:8px">Brainfeed — made by Hassen.</p>
+    </div>
+    <div class="foot-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:hassenbulids@gmail.com">hassenbulids@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
